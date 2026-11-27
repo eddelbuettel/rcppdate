@@ -1,5 +1,15 @@
 2026-11-27  Dirk Eddelbuettel  <edd@debian.org>
 
+	* inst/include/date.h: Sync with upstream release 3.0.6
+	* inst/include/islamic.h: Idem
+	* inst/include/julian.h: Idem
+	* inst/include/ptz.h: Idem
+	* inst/include/solar_hijiri.h: Idem
+	* inst/include/tz.h: Idem
+
+	* inst/include/date.h: As before, comment-out one 'stringop-overflow'
+	diagnostic ignore pragma R complains about
+
 	* .github/workflows/ci.yaml: Use action with embedded checkout
 
 2026-07-27  Dirk Eddelbuettel  <edd@debian.org>
@@ -13,8 +23,6 @@
 
 	* inst/include/date.h: As before, comment-out one 'stringop-overflow'
 	pragma R complains about
-
-	* .github/workflows/ci.yaml: Switch to actions/checkout@v6
 
 2026-01-14  Dirk Eddelbuettel  <edd@debian.org>
 
