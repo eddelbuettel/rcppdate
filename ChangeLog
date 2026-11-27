@@ -1,3 +1,7 @@
+2026-11-27  Dirk Eddelbuettel  <edd@debian.org>
+
+	* .github/workflows/ci.yaml: Use action with embedded checkout
+
 2026-07-27  Dirk Eddelbuettel  <edd@debian.org>
 
 	* DESCRIPTION (Date, Version): Release 0.0.7
@@ -10,7 +14,7 @@
 	* inst/include/date.h: As before, comment-out one 'stringop-overflow'
 	pragma R complains about
 
-	* .github/workflows/ci.yaml: Switch to actions/checkout@v7
+	* .github/workflows/ci.yaml: Switch to actions/checkout@v6
 
 2026-01-14  Dirk Eddelbuettel  <edd@debian.org>
 

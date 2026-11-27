@@ -20,11 +20,8 @@ jobs:
     runs-on: ${{ matrix.os }}
 
     steps:
-      - name: Checkout 
-        uses: actions/checkout@v6
-
       - name: Setup
-        uses: eddelbuettel/github-actions/r-ci@master
+        uses: eddelbuettel/github-actions/r-ci-co@master
 
       - name: Dependencies
         run: ./run.sh install_deps
