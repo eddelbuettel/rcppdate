@@ -1,5 +1,7 @@
 2026-11-27  Dirk Eddelbuettel  <edd@debian.org>
 
+	* DESCRIPTION (Date, Version): Release 0.0.8
+
 	* inst/include/date.h: Sync with upstream release 3.0.6
 	* inst/include/islamic.h: Idem
 	* inst/include/julian.h: Idem
