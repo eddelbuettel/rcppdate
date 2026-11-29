@@ -159,7 +159,7 @@ namespace date
 #endif  // HAS_VOID_T
 
 #ifndef HAS_TM_ZONE
-#  if defined(__GLIBC__) || defined(__ANDROID__) || (defined(__GNUC__) && __GNUC__ > 4)
+#  if defined(__GLIBC__) || defined(__ANDROID__) || (defined(__GNUC__) && __GNUC__ > 4 && !defined(_WIN32))
 #    define HAS_TM_ZONE 1
 #  else
 #    define HAS_TM_ZONE 0
@@ -5194,7 +5194,7 @@ to_stream(std::basic_ostream<CharT, Traits>& os, const CharT* fmt,
                     // short of overriding the system time zone temporarilly, we cannot fix this.
                     // This is better handled in C++20 std::chrono.
 #  if HAS_TM_ZONE
-                    tm.tm_zone = abbrev != nullptr ? abbrev->c_str() : nullptr;
+                    tm.tm_zone = const_cast<char*>(abbrev != nullptr ? abbrev->c_str() : nullptr);
                     tm.tm_gmtoff = offset_sec != nullptr ? static_cast<int>(offset_sec->count()) : 0;
 #  endif
                     CharT f[3] = {'%'};
@@ -6013,7 +6013,7 @@ to_stream(std::basic_ostream<CharT, Traits>& os, const CharT* fmt,
                     tm.tm_hour = static_cast<int>(fds.tod.hours().count());
                     // See comment in %c and %x formats.
 #  if HAS_TM_ZONE
-                    tm.tm_zone = abbrev != nullptr ? abbrev->c_str() : nullptr;
+                    tm.tm_zone = const_cast<char*>(abbrev != nullptr ? abbrev->c_str() : nullptr);
                     tm.tm_gmtoff = offset_sec != nullptr ? static_cast<int>(offset_sec->count()) : 0;
 #  endif
                     CharT f[3] = {'%'};
@@ -6557,7 +6557,7 @@ read(std::basic_istream<CharT, Traits>& is, int a0, Args&& ...args)
         } while (u > 0);
 #if defined(__GNUC__) && __GNUC__ >= 11
 #pragma GCC diagnostic push
-//#pragma GCC diagnostic ignored "-Wstringop-overflow"
+#pragma GCC diagnostic ignored "-Wstringop-overflow"
 #endif
         std::reverse(buf, e);
 #if defined(__GNUC__) && __GNUC__ >= 11
