@@ -3,6 +3,14 @@
 \newcommand{\ghpr}{\href{https://github.com/eddelbuettel/rcppdate/pull/#1}{##1}}
 \newcommand{\ghit}{\href{https://github.com/eddelbuettel/rcppdate/issues/#1}{##1}}
 
+\section{Changes in version 0.0.9 (2026-12-07)}{
+  \itemize{
+    \item Bugfix with our upstream PR which (re-)enables gcc use on Windows
+    \item As an experiment also ship \code{tz.cpp} which applications using
+    timezone functionality may need to add as single compilation unit
+  }
+}
+
 \section{Changes in version 0.0.8 (2026-11-27)}{
   \itemize{
     \item Updated to upstream version 3.0.6
